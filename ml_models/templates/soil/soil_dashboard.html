@@ -1,0 +1,174 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Soil Health | AgriSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/dashboard.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'core/css/soil.css' %}">
+</head>
+
+<body>
+
+<div class="soil-page">
+
+    <header class="soil-header">
+        <a href="{% url 'farmer_dashboard' %}">
+            ← Back to Dashboard
+        </a>
+
+        <h2>🌱 AgriSmart AI</h2>
+    </header>
+
+    <main class="soil-container page-container">
+
+        <section class="soil-welcome page-header">
+            <span>SOIL MANAGEMENT</span>
+            <h1>Soil Health Management</h1>
+
+            <p>
+                Hello {{ profile.full_name }}! Enter soil test information
+                to maintain your farm records.
+            </p>
+        </section>
+
+        <section class="soil-form-card form-card">
+
+            <h2>🧪 Add Soil Test Details</h2>
+
+            <p class="description">
+                Enter the values from your soil testing report.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="{{ form.nitrogen.id_for_label }}">
+                            Nitrogen (N)
+                        </label>
+                        {{ form.nitrogen }}
+                        {{ form.nitrogen.errors }}
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.phosphorus.id_for_label }}">
+                            Phosphorus (P)
+                        </label>
+                        {{ form.phosphorus }}
+                        {{ form.phosphorus.errors }}
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.potassium.id_for_label }}">
+                            Potassium (K)
+                        </label>
+                        {{ form.potassium }}
+                        {{ form.potassium.errors }}
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.ph_value.id_for_label }}">
+                            Soil pH
+                        </label>
+                        {{ form.ph_value }}
+                        {{ form.ph_value.errors }}
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.organic_carbon.id_for_label }}">
+                            Organic Carbon
+                        </label>
+                        {{ form.organic_carbon }}
+                        {{ form.organic_carbon.errors }}
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.test_date.id_for_label }}">
+                            Soil Test Date
+                        </label>
+                        {{ form.test_date }}
+                        {{ form.test_date.errors }}
+                    </div>
+
+                    <div class="field full-width">
+                        <label for="{{ form.report_reference.id_for_label }}">
+                            Report Reference (Optional)
+                        </label>
+                        {{ form.report_reference }}
+                        {{ form.report_reference.errors }}
+                    </div>
+
+                </div>
+
+                <button type="submit" class="save-btn primary-btn">
+                    Save Soil Information
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="soil-records">
+
+            <h2>📋 Your Soil Test History</h2>
+
+            {% if soil_records %}
+
+                {% for record in soil_records %}
+
+                    <div class="record-card">
+
+                        <div class="record-heading">
+                            <h3>Soil Test Record</h3>
+                            <span>{{ record.test_date }}</span>
+                        </div>
+
+                        <div class="record-values">
+                            <p>Nitrogen: {{ record.nitrogen }}</p>
+                            <p>Phosphorus: {{ record.phosphorus }}</p>
+                            <p>Potassium: {{ record.potassium }}</p>
+                            <p>pH: {{ record.ph_value }}</p>
+                            <p>Organic Carbon: {{ record.organic_carbon }}</p>
+                        </div>
+
+                        {% if record.report_reference %}
+                            <p>
+                                Report: {{ record.report_reference }}
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-message">
+                    No soil records found. Add your first soil test above.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        <p>© 2026 AgriSmart AI. Smart Agriculture Technology Platform.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

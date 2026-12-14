@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Monitoring | AgriSmart AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f3f7f4;
+            color: #183b2a;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1, h2 {
+            color: #174b32;
+        }
+
+        .back {
+            background: #174b32;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card, .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.05);
+        }
+
+        .card h3 {
+            color: #718078;
+            font-size: 15px;
+        }
+
+        .card h2 {
+            font-size: 32px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        input, select, button {
+            padding: 12px;
+            border: 1px solid #dce6df;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #21834c;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .tables {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 300px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e8eee9;
+        }
+
+        th {
+            background: #eaf4ed;
+        }
+
+        .empty {
+            color: #718078;
+            padding: 15px;
+        }
+
+        @media(max-width: 750px) {
+            body {
+                padding: 15px;
+            }
+
+            .cards, .tables {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>🌾 Crop Monitoring System</h1>
+            <p>District and season-wise crop recommendation analysis</p>
+        </div>
+
+        <a href="{% url 'admin_dashboard' %}" class="back">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Crop Requests</h3>
+            <h2>{{ total_requests }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Different Recommended Crops</h3>
+            <h2>{{ total_crops }}</h2>
+        </div>
+
+    </div>
+
+    <!-- FILTERS -->
+
+    <div class="panel">
+        <h2>Filter Crop Records</h2>
+
+        <form method="GET" class="filters">
+
+            <select name="district">
+                <option value="">All Districts</option>
+
+                {% for district in districts %}
+                    <option
+                        value="{{ district }}"
+                        {% if selected_district == district %}selected{% endif %}
+                    >
+                        {{ district }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="season">
+                <option value="">All Seasons</option>
+
+                <option value="kharif"
+                    {% if selected_season == "kharif" %}selected{% endif %}>
+                    Kharif
+                </option>
+
+                <option value="rabi"
+                    {% if selected_season == "rabi" %}selected{% endif %}>
+                    Rabi
+                </option>
+
+                <option value="zaid"
+                    {% if selected_season == "zaid" %}selected{% endif %}>
+                    Zaid
+                </option>
+            </select>
+
+            <button type="submit">Apply Filters</button>
+
+            <a href="{% url 'government_crop_monitoring' %}">
+                Reset
+            </a>
+
+        </form>
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="tables">
+
+        <div class="panel">
+            <h2>Crop-wise Statistics</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Crop</th>
+                            <th>Requests</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in crop_statistics %}
+                        <tr>
+                            <td>{{ item.predicted_crop }}</td>
+                            <td>{{ item.total }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="2">No crop data available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>District-wise Statistics</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>District</th>
+                            <th>Requests</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in district_statistics %}
+                        <tr>
+                            <td>{{ item.farmer__district }}</td>
+                            <td>{{ item.total }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="2">No district data available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Season-wise Statistics</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Season</th>
+                            <th>Requests</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in season_statistics %}
+                        <tr>
+                            <td>{{ item.season|title }}</td>
+                            <td>{{ item.total }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="2">No season data available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Status-wise Statistics</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Requests</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in status_statistics %}
+                        <tr>
+                            <td>{{ item.status|title }}</td>
+                            <td>{{ item.total }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="2">No status data available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ALL CROP REQUESTS -->
+
+    <div class="panel">
+        <h2>All Crop Recommendation Requests</h2>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Farmer</th>
+                        <th>District</th>
+                        <th>Season</th>
+                        <th>Previous Crop</th>
+                        <th>Predicted Crop</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in crop_requests %}
+                    <tr>
+                        <td>{{ item.farmer.full_name }}</td>
+                        <td>{{ item.farmer.district }}</td>
+                        <td>{{ item.season|title }}</td>
+                        <td>{{ item.previous_crop|default:"-" }}</td>
+                        <td>{{ item.predicted_crop }}</td>
+                        <td>{{ item.get_status_display }}</td>
+                        <td>{{ item.created_at|date:"d M Y" }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">
+                            No crop recommendation records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

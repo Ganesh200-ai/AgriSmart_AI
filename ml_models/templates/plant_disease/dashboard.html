@@ -1,0 +1,247 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Crop Disease Detection | AgriSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f1f7f1;
+            color: #263b2b;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #176b3a, #38a169);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1,
+        .header p {
+            color: white;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #10532c;
+        }
+
+        .disease-card {
+            background: #f5faf5;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .disease-card img {
+            width: 180px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 9px;
+            display: block;
+            margin-top: 12px;
+        }
+
+        .pending {
+            color: #a16207;
+            font-weight: bold;
+        }
+
+        .ai-notice {
+            background: #fff7e6;
+            color: #805500;
+            border-left: 4px solid #e5a000;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .notice {
+            background: #fff7df;
+            padding: 15px;
+            border-radius: 9px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            color: #176b3a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container page-container">
+
+    <div class="header page-header">
+        <h1>AI Plant Disease Detection</h1>
+        <p>Upload a tomato leaf image for AI-based screening.</p>
+    </div>
+
+    {% if messages %}
+        <div class="card" role="status" aria-live="polite">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="card form-card">
+
+        <h2>Upload Crop Leaf Image</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="primary-btn">
+                Upload Crop Image
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>My Disease Detection History</h2>
+
+        {% if records %}
+
+            {% for record in records %}
+
+                <div class="disease-card">
+
+                    <img
+                        src="{{ record.leaf_image.url }}"
+                        alt="Uploaded leaf"
+                        width="180"
+                    >
+
+                    <h3>{{ record.crop_name }}</h3>
+
+                    {% if record.predicted_disease %}
+
+                        <p>
+                            <strong>Predicted Disease:</strong>
+                            {{ record.predicted_disease }}
+                        </p>
+
+                        <p>
+                            <strong>Confidence:</strong>
+                            {{ record.confidence_score }}%
+                        </p>
+
+                        <p class="ai-notice">
+                            AI-generated screening result. This prediction is not
+                            a confirmed diagnosis. Please consult an agricultural
+                            expert before taking treatment decisions.
+                        </p>
+
+                    {% else %}
+
+                        <p>AI analysis is pending.</p>
+
+                    {% endif %}
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ record.get_status_display }}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ record.created_at|date:"d M Y, h:i A" }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No disease detection records available.</p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="card">
+
+        <h3>Important Information</h3>
+
+        <div class="notice">
+            Predictions are AI-assisted estimates for tomato leaf diseases.
+            They may be inaccurate and should not replace an agricultural
+            expert's diagnosis.
+        </div>
+
+    </div>
+
+    <a href="{% url 'farmer_dashboard' %}" class="back-link">
+        ← Back to Farmer Dashboard
+    </a>
+
+</div>
+
+<footer class="app-footer">
+    <p>© 2026 AgriSmart AI. Smart Agriculture Technology Platform.</p>
+</footer>
+
+</body>
+</html>

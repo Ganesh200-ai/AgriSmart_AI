@@ -1,0 +1,337 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriSmart AI | Crop Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'core/css/crop.css' %}">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- HEADER -->
+    <header class="top-header">
+
+        <div class="brand">
+            <span class="brand-icon">🌱</span>
+
+            <div>
+                <h2>AgriSmart AI</h2>
+                <p>Smart Agriculture Platform</p>
+            </div>
+        </div>
+
+        <div class="user-info">
+            <span>Welcome, {{ profile.full_name }}</span>
+            <a href="{% url 'farmer_dashboard' %}">
+                Dashboard
+            </a>
+        </div>
+
+    </header>
+
+
+    <!-- PAGE INTRODUCTION -->
+    <section class="hero-section page-header">
+
+        <div>
+            <span class="tag">AI AGRICULTURE INTELLIGENCE</span>
+
+            <h1>AI Crop Recommendation 🌾</h1>
+
+            <p>
+                Enter your soil and farming details to receive a crop
+                recommendation.
+            </p>
+        </div>
+
+        <div class="hero-icon">
+            🌾
+        </div>
+
+    </section>
+
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <!-- MAIN CONTENT -->
+    <div class="content-grid">
+
+        <!-- REQUEST FORM -->
+        <section class="form-card">
+
+            <div class="section-heading">
+                <span>📝</span>
+
+                <div>
+                    <h2>New Prediction Request</h2>
+                    <p>Enter your farm information</p>
+                </div>
+            </div>
+
+            {% if not has_soil_tests %}
+
+                <div class="warning-message">
+                    You have not added a soil report yet.
+
+                    <a href="{% url 'soil_dashboard' %}">
+                        Add Soil Report
+                    </a>
+                </div>
+
+            {% else %}
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {{ form.non_field_errors }}
+
+                    <div class="form-group">
+                        <label>Soil Test Report</label>
+                        {{ form.soil_test }}
+                        {{ form.soil_test.errors }}
+                    </div>
+
+                    <div class="two-column">
+
+                        <div class="form-group">
+                            <label>Season</label>
+                            {{ form.season }}
+                            {{ form.season.errors }}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Irrigation Type</label>
+                            {{ form.irrigation }}
+                            {{ form.irrigation.errors }}
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>Previous Crop</label>
+                        {{ form.previous_crop }}
+                        {{ form.previous_crop.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Land Area</label>
+                        {{ form.land_area }}
+                        {{ form.land_area.errors }}
+                    </div>
+
+                    <div class="weather-heading">
+                        <h3>🌤 Weather Information</h3>
+                        <p>Enter measured or verified weather values.</p>
+                    </div>
+
+                    <div class="three-column">
+
+                        <div class="form-group">
+                            <label>Temperature (°C)</label>
+                            {{ form.temperature }}
+                            {{ form.temperature.errors }}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Humidity (%)</label>
+                            {{ form.humidity }}
+                            {{ form.humidity.errors }}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Rainfall (mm)</label>
+                            {{ form.rainfall }}
+                            {{ form.rainfall.errors }}
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        Generate Crop Prediction →
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- INFORMATION CARD -->
+        <aside class="info-card">
+
+            <div class="info-icon">🤖</div>
+
+            <h2>How AI Works</h2>
+
+            <p>
+                AgriSmart AI uses a trained Random Forest
+                classification model to process the selected
+                soil and weather values.
+            </p>
+
+            <div class="info-step">
+                <span>01</span>
+                <p>Soil Data Analysis</p>
+            </div>
+
+            <div class="info-step">
+                <span>02</span>
+                <p>Weather Data Processing</p>
+            </div>
+
+            <div class="info-step">
+                <span>03</span>
+                <p>Machine Learning Prediction</p>
+            </div>
+
+            <div class="info-step">
+                <span>04</span>
+                <p>Prediction Result</p>
+            </div>
+
+            <div class="disclaimer">
+                Educational model output only. Predictions
+                require local agricultural validation before
+                use as farming advice.
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    <!-- REQUEST HISTORY -->
+    <section class="history-section">
+
+        <div class="history-heading">
+
+            <div>
+                <h2>Crop Prediction History</h2>
+
+                <p>
+                    Your previously submitted requests
+                </p>
+            </div>
+
+            <span class="history-count">
+                {{ requests|length }} Requests
+            </span>
+
+        </div>
+
+
+        {% if requests %}
+
+            <div class="history-grid">
+
+                {% for item in requests %}
+
+                    <div class="history-card">
+
+                        <div class="history-card-top">
+
+                            <span>🌾</span>
+
+                            <span class="status">
+                                {% if item.recommended_crop %}
+                                    Recommendation ready
+                                {% else %}
+                                    Prediction pending
+                                {% endif %}
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            {% if item.recommended_crop %}
+                                {{ item.recommended_crop|title }}
+                            {% else %}
+                                Prediction Pending
+                            {% endif %}
+                        </h3>
+
+                        <p>
+                            Season: {{ item.get_season_display }}
+                        </p>
+
+                        <p>
+                            Irrigation: {{ item.get_irrigation_display }}
+                        </p>
+
+                        <p>
+                            Land Area: {{ item.land_area }}
+                        </p>
+
+                        <p>
+                            Temperature: {{ item.temperature }} °C
+                        </p>
+
+                        <p>
+                            Humidity: {{ item.humidity }} %
+                        </p>
+
+                        <p>
+                            Rainfall: {{ item.rainfall }} mm
+                        </p>
+
+                        <small>
+                            Submitted:
+                            {{ item.created_at|date:"d M Y, h:i A" }}
+                        </small>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-history">
+                <span>🌱</span>
+
+                <h3>No prediction history</h3>
+
+                <p>
+                    Submit your first crop prediction request.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <p>
+            © 2026 AgriSmart AI |
+            Smart Agriculture Intelligence Platform
+        </p>
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Yield Prediction | AgriSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f1f7f1;
+            color: #263b2b;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            background: #176b3a;
+            color: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .header h1,
+        .header p {
+            color: white;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .result {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #269653;
+        }
+
+        .record {
+            background: #f5faf5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .warning {
+            background: #fff7df;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container page-container">
+
+    <div class="header page-header">
+        <h1>🌾 AI Crop Yield Prediction</h1>
+        <p>Explore a machine-learning estimate using your crop and soil information.</p>
+    </div>
+
+    <div class="card form-card">
+
+        <h2>Enter Prediction Details</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="primary-btn">
+                Predict Crop Yield
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if result %}
+
+        <div class="card">
+
+            <h2>Prediction Result</h2>
+
+            <div class="result">
+
+                <h3>{{ result.crop_plan.crop_name }}</h3>
+
+                <p>
+                    <strong>Estimated yield per hectare:</strong>
+                    {{ result.predicted_yield_per_hectare }} tonnes
+                </p>
+
+                <p>
+                    <strong>Estimated total production:</strong>
+                    {{ result.predicted_total_yield_tons }} tonnes
+                </p>
+
+                <p>
+                    <strong>Land area:</strong>
+                    {{ result.crop_plan.land_area }} acres
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+    <div class="card">
+
+        <h2>Prediction History</h2>
+
+        {% for record in prediction_records %}
+
+            <div class="record">
+
+                <h3>{{ record.crop_plan.crop_name }}</h3>
+
+                <p>
+                    Estimated production:
+                    <strong>{{ record.predicted_total_yield_tons }} tonnes</strong>
+                </p>
+
+                <p>
+                    Per hectare:
+                    {{ record.predicted_yield_per_hectare }} tonnes
+                </p>
+
+                <p>
+                    Date:
+                    {{ record.created_at|date:"d M Y, h:i A" }}
+                </p>
+
+            </div>
+
+        {% empty %}
+
+            <p>No yield predictions have been saved yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="card">
+
+        <h3>Prediction Disclaimer</h3>
+
+        <div class="warning">
+            This is an educational prototype using synthetic demonstration
+            training data. Its results are not reliable agricultural forecasts.
+            Do not use them for financial, crop-management or harvest decisions.
+            A validated model trained on representative historical farm data
+            is required before real-world use.
+        </div>
+
+    </div>
+
+    <a href="{% url 'farmer_dashboard' %}">
+        ← Back to Farmer Dashboard
+    </a>
+
+</div>
+
+<footer class="app-footer">
+    <p>© 2026 AgriSmart AI. Smart Agriculture Technology Platform.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+
+.soil-page {
+    min-height: 100vh;
+    background: #f4f8f4;
+}
+
+.soil-header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.soil-header a {
+    color: #247443;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.soil-header h2 {
+    color: #247443;
+}
+
+.soil-container {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.soil-welcome {
+    background: linear-gradient(110deg, #247443, #55a66d);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.soil-welcome span {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.soil-welcome h1 {
+    font-size: 32px;
+    margin: 15px 0;
+    color: white;
+}
+
+.soil-welcome p {
+    line-height: 1.7;
+}
+
+.soil-form-card,
+.soil-records {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+}
+
+.soil-form-card h2,
+.soil-records h2 {
+    color: #244c32;
+}
+
+.description {
+    color: #718075;
+    margin: 12px 0 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field label {
+    font-weight: bold;
+    color: #405849;
+}
+
+.field input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8e2da;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: #279451;
+    box-shadow: 0 0 0 3px rgba(39,148,81,0.1);
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.field ul.errorlist {
+    color: #b42318;
+    font-size: 13px;
+    list-style: none;
+}
+
+.save-btn {
+    margin-top: 28px;
+    padding: 15px 25px;
+    background: #247443;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background: #185a32;
+}
+
+.record-card {
+    border: 1px solid #e0e9e1;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.record-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.record-heading span {
+    color: #718075;
+}
+
+.record-values {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    line-height: 1.6;
+}
+
+.empty-message {
+    color: #718075;
+    margin-top: 18px;
+}
+
+@media (max-width: 650px) {
+    .soil-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .form-grid,
+    .record-values {
+        grid-template-columns: 1fr;
+    }
+
+    .soil-container {
+        margin-top: 20px;
+    }
+
+    .soil-form-card,
+    .soil-records {
+        padding: 20px;
+    }
+
+    .soil-welcome h1 {
+        font-size: 25px;
+    }
+}

@@ -1,0 +1,217 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recommendation History | AgriSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f7f3;
+            color: #183b2a;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #125b35, #26965b);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.05);
+        }
+
+        .card h3 {
+            color: #718078;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            color: #168b4b;
+            font-size: 28px;
+        }
+
+        .history {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .history h2 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid #e8eee9;
+        }
+
+        th {
+            background: #eaf5ed;
+            color: #205c38;
+        }
+
+        .empty {
+            padding: 30px;
+            text-align: center;
+            color: #718078;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            background: #176b3b;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 600px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container page-container">
+
+    <div class="header">
+        <h1>🌾 Crop Recommendation History</h1>
+        <p>View your previous crop recommendations.</p>
+    </div>
+
+    <div class="summary">
+
+        <div class="card">
+            <h3>Total Recommendations</h3>
+            <h2>{{ total_recommendations }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Latest Recommended Crop</h3>
+
+            <h2>
+                {% if latest_recommendation %}
+                    {{ latest_recommendation.recommended_crop|default:"Not available" }}
+                {% else %}
+                    No records
+                {% endif %}
+            </h2>
+        </div>
+
+    </div>
+
+    <div class="history">
+
+        <h2>Previous Recommendations</h2>
+
+        {% if recommendations %}
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Crop Name</th>
+                        <th>Season</th>
+                        <th>Irrigation</th>
+                        <th>Land Area</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in recommendations %}
+
+                    <tr>
+                        <td>
+                            {{ item.recommended_crop|default:"Not available" }}
+                        </td>
+
+                        <td>{{ item.get_season_display }}</td>
+
+                        <td>{{ item.get_irrigation_display }}</td>
+
+                        <td>{{ item.land_area }} acres</td>
+
+                        <td>{{ item.created_at|date:"d M Y" }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+            <div class="empty">
+                <h3>No recommendation history found.</h3>
+                <p>Submit your first crop recommendation to see it here.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <a href="{% url 'farmer_dashboard' %}" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<footer class="app-footer">
+    <p>© 2026 AgriSmart AI. Smart Agriculture Technology Platform.</p>
+</footer>
+
+</body>
+</html>

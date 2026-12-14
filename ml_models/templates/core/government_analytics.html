@@ -1,0 +1,563 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Government Analytics | AgriSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6f4;
+            color: #24352a;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #123d2a, #21834b);
+            color: white;
+            padding: 28px 5%;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #d9f3df;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+            color: #174b30;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-left: 5px solid #25834b;
+        }
+
+        .card p {
+            color: #68766d;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            color: #174b30;
+        }
+
+        .charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            min-width: 0;
+        }
+
+        .chart-card h3 {
+            margin-bottom: 20px;
+            color: #174b30;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .table-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            margin-top: 22px;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e6ece7;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf4ed;
+            color: #174b30;
+        }
+
+        .empty {
+            color: #7b887f;
+            padding: 15px 0;
+        }
+
+        .disclaimer {
+            background: #fff7df;
+            border-left: 5px solid #e5a900;
+            padding: 16px;
+            margin-top: 25px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: #16733c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 94%;
+            }
+
+            .header {
+                padding: 23px 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>🌾 AgriSmart AI – Government Analytics</h1>
+        <p>Combined crop disease and weather risk monitoring</p>
+    </header>
+
+    <main class="container page-container">
+
+        <a href="{% url 'admin_dashboard' %}" class="back-link">
+            ← Back to Government Dashboard
+        </a>
+
+        <!-- DISEASE ANALYTICS -->
+
+        <h2 class="section-title">🦠 Crop Disease Analytics</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <p>Total Disease Submissions</p>
+                <h2>{{ total_disease_records }}</h2>
+            </div>
+
+            <div class="card">
+                <p>AI Analysis Completed</p>
+                <h2>{{ analyzed_disease_records }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Pending Analysis</p>
+                <h2>{{ pending_disease_records }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Average Model Confidence</p>
+
+                <h2>
+                    {% if average_confidence != None %}
+                        {{ average_confidence|floatformat:2 }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </h2>
+            </div>
+
+        </div>
+
+        <!-- WEATHER ANALYTICS -->
+
+        <h2 class="section-title">🌦️ Weather Risk Analytics</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <p>Total Weather Alerts</p>
+                <h2>{{ total_weather_alerts }}</h2>
+            </div>
+
+            <div class="card">
+                <p>High Risk Alerts</p>
+                <h2>{{ high_risk_alerts }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Warning Alerts</p>
+                <h2>{{ warning_alerts }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Information Alerts</p>
+                <h2>{{ information_alerts }}</h2>
+            </div>
+
+        </div>
+
+        <!-- CHARTS -->
+
+        <h2 class="section-title">📊 Analytics Charts</h2>
+
+        <div class="charts dashboard-grid">
+
+            <div class="chart-card content-card">
+                <h3>Disease Category Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="diseaseChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card content-card">
+                <h3>Weather Alert Types</h3>
+                <div class="chart-container">
+                    <canvas id="weatherChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card content-card">
+                <h3>Disease Submissions by District</h3>
+                <div class="chart-container">
+                    <canvas id="diseaseDistrictChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card content-card">
+                <h3>Weather Alerts by District</h3>
+                <div class="chart-container">
+                    <canvas id="weatherDistrictChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- DISEASE TABLE -->
+
+        <div class="table-card">
+            <h3>🦠 Disease Category Summary</h3>
+
+            <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Disease Category</th>
+                        <th>Total Submissions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in disease_stats %}
+                    <tr>
+                        <td>{{ item.predicted_disease }}</td>
+                        <td>{{ item.total }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="2" class="empty">
+                            No disease submissions available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+
+        <!-- WEATHER TABLE -->
+
+        <div class="table-card">
+            <h3>🌦️ Weather Alert Summary</h3>
+
+            <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Alert Type</th>
+                        <th>Total Alerts</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in weather_stats %}
+                    <tr>
+                        <td>{{ item.alert_type }}</td>
+                        <td>{{ item.total }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="2" class="empty">
+                            No weather alerts available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+
+        <!-- RECENT DISEASE RECORDS -->
+
+        <div class="table-card">
+            <h3>Recent Disease Submissions</h3>
+
+            <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Farmer</th>
+                        <th>District</th>
+                        <th>Crop</th>
+                        <th>Predicted Disease</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in recent_disease_records %}
+                    <tr>
+                        <td>{{ record.farmer.full_name }}</td>
+                        <td>{{ record.farmer.district|default:"Not provided" }}</td>
+                        <td>{{ record.crop_name }}</td>
+                        <td>{{ record.predicted_disease|default:"Not analyzed" }}</td>
+                        <td>{{ record.get_status_display }}</td>
+                        <td>{{ record.created_at|date:"d M Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No disease records available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+
+        <!-- RECENT WEATHER ALERTS -->
+
+        <div class="table-card">
+            <h3>Recent Weather Alerts</h3>
+
+            <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Farmer</th>
+                        <th>District</th>
+                        <th>Alert Type</th>
+                        <th>Severity</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for alert in recent_weather_alerts %}
+                    <tr>
+                        <td>{{ alert.farmer.full_name }}</td>
+                        <td>{{ alert.farmer.district|default:"Not provided" }}</td>
+                        <td>{{ alert.get_alert_type_display }}</td>
+                        <td>{{ alert.get_severity_display }}</td>
+                        <td>{{ alert.created_at|date:"d M Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No weather alerts available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            <strong>Important:</strong>
+            These charts summarize submissions and alerts recorded in AgriSmart AI.
+            They are not official district disease-prevalence statistics or
+            government weather advisories. AI screening results require expert
+            verification before agricultural decisions are made.
+        </div>
+
+        <footer class="app-footer">
+            <p>© 2026 AgriSmart AI. Smart Agriculture Technology Platform.</p>
+        </footer>
+
+    </main>
+
+    <!-- CHART DATA FROM DJANGO -->
+
+    {{ disease_stats|json_script:"disease-data" }}
+    {{ weather_stats|json_script:"weather-data" }}
+    {{ disease_district_stats|json_script:"disease-district-data" }}
+    {{ weather_district_stats|json_script:"weather-district-data" }}
+
+    <script>
+
+        // Read chart data sent by Django
+
+        const diseaseData = JSON.parse(
+            document.getElementById("disease-data").textContent
+        );
+
+        const weatherData = JSON.parse(
+            document.getElementById("weather-data").textContent
+        );
+
+        const diseaseDistrictData = JSON.parse(
+            document.getElementById("disease-district-data").textContent
+        );
+
+        const weatherDistrictData = JSON.parse(
+            document.getElementById("weather-district-data").textContent
+        );
+
+
+        // Disease category chart
+
+        new Chart(document.getElementById("diseaseChart"), {
+            type: "doughnut",
+
+            data: {
+                labels: diseaseData.map(
+                    item => item.predicted_disease
+                ),
+
+                datasets: [{
+                    label: "Disease Submissions",
+
+                    data: diseaseData.map(
+                        item => item.total
+                    )
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+
+        // Weather alert chart
+
+        new Chart(document.getElementById("weatherChart"), {
+            type: "bar",
+
+            data: {
+                labels: weatherData.map(
+                    item => item.alert_type
+                ),
+
+                datasets: [{
+                    label: "Weather Alerts",
+
+                    data: weatherData.map(
+                        item => item.total
+                    )
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+
+        // Disease district chart
+
+        new Chart(document.getElementById("diseaseDistrictChart"), {
+            type: "bar",
+
+            data: {
+                labels: diseaseDistrictData.map(
+                    item => item.farmer__district || "Not provided"
+                ),
+
+                datasets: [{
+                    label: "Disease Submissions",
+
+                    data: diseaseDistrictData.map(
+                        item => item.total
+                    )
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+
+        // Weather district chart
+
+        new Chart(document.getElementById("weatherDistrictChart"), {
+            type: "bar",
+
+            data: {
+                labels: weatherDistrictData.map(
+                    item => item.farmer__district || "Not provided"
+                ),
+
+                datasets: [{
+                    label: "Weather Alerts",
+
+                    data: weatherDistrictData.map(
+                        item => item.total
+                    )
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+    </script>
+
+</body>
+</html>

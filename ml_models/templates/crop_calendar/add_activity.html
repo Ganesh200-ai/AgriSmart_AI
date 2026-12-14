@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Farming Activity | AgriSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f7f1;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0 18px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container page-container form-card">
+
+    <div class="page-header">
+        <h1>📅 Add Farming Activity</h1>
+        <p>Schedule an activity for this crop plan.</p>
+    </div>
+
+    <h3>Crop: {{ crop_plan.crop_name }}</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="primary-btn">Save Activity</button>
+    </form>
+
+    <p>
+        <a href="{% url 'crop_calendar_dashboard' %}">
+            Back to Crop Calendar
+        </a>
+    </p>
+
+</main>
+
+<footer class="app-footer">
+    <p>© 2026 AgriSmart AI. Smart Agriculture Technology Platform.</p>
+    </footer>
+
+</body>
+</html>

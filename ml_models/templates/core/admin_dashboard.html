@@ -1,0 +1,719 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Dashboard | AgriSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7f4;
+            color: #183b2a;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #123d2a;
+            color: white;
+            padding: 28px 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 35px;
+            font-size: 23px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #e3f3e8;
+            text-decoration: none;
+            padding: 14px 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #286344;
+        }
+
+        .sidebar form {
+            margin: 0;
+        }
+
+        .sidebar button {
+            width: 100%;
+            display: block;
+            color: #e3f3e8;
+            text-align: left;
+            padding: 14px 12px;
+            margin-bottom: 8px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .sidebar button:hover {
+            background: #286344;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+        }
+
+        .topbar p {
+            color: #718078;
+            margin-top: 7px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #718078;
+            margin-bottom: 14px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            color: #1b7545;
+        }
+
+        .section {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px;
+            border-bottom: 1px solid #edf0ed;
+        }
+
+        th {
+            color: #52705d;
+            background: #f2f8f3;
+        }
+
+        .empty {
+            color: #718078;
+            padding: 15px 0;
+        }
+
+        @media(max-width: 950px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+/* =================================
+   AGRICULTURE ANALYTICS
+================================= */
+
+        .analytics-section {
+            margin-top: 35px;
+        }
+
+        .analytics-section h2 {
+            font-size: 25px;
+            color: #174b32;
+            margin-bottom: 8px;
+        }
+
+        .analytics-subtitle {
+            color: #718078;
+            margin-bottom: 22px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            min-width: 0;
+        }
+
+        .chart-card h3 {
+            color: #174b32;
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+        .chart-card canvas {
+            width: 100% !important;
+            max-height: 300px;
+        }
+
+        @media(max-width: 750px) {
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>🌱 AgriSmart AI</h2>
+
+        <a href="{% url 'government_farmer_list' %}">
+            👨‍🌾 Farmer Management
+        </a>        
+
+        <a href="{% url 'government_crop_monitoring' %}">
+            🌾 Crop Monitoring
+        </a>        
+
+        <a href="{% url 'government_disease_monitoring' %}">
+            🩺 Disease Detection Monitoring
+        </a>
+
+        <a href="{% url 'government_analytics' %}">
+            📊 Government Analytics
+        </a>
+
+        <a href="{% url 'admin_dashboard' %}">
+            Dashboard
+        </a>
+
+        <a href="/admin/">
+            Django Admin
+        </a>
+
+        <a href="{% url 'home' %}">
+            Main Website
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </aside>
+
+    <main class="main">
+        <div class="page-container">
+
+        <header class="topbar page-header">
+            <div>
+                <h1>Government Administration Dashboard</h1>
+                <p>
+                    Monitor farmer registrations, crop recommendations,
+                    disease screening and weather risk observations.
+                </p>
+            </div>
+
+            <strong>Welcome, {{ request.user.username }}</strong>
+        </header>
+
+        <section class="cards dashboard-grid">
+
+            <div class="card stat-card">
+                <h3>Total Registered Farmers</h3>
+                <h2>{{ total_farmers }}</h2>
+            </div>
+
+            <div class="card stat-card">
+                <h3>Total Soil Tests</h3>
+                <h2>{{ total_soil_tests }}</h2>
+            </div>
+
+            <div class="card stat-card">
+                <h3>Total Crop Recommendations</h3>
+                <h2>{{ total_crop_requests }}</h2>
+            </div>
+
+            <div class="card stat-card">
+                <h3>Weather Records</h3>
+                <h2>{{ total_weather_records }}</h2>
+            </div>
+
+        </section>
+
+        <section class="section">
+            <h2>Recently Registered Farmers</h2>
+
+            {% if recent_farmers %}
+            <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Farmer Name</th>
+                        <th>Village</th>
+                        <th>District</th>
+                        <th>Land Area (acres)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for farmer in recent_farmers %}
+                    <tr>
+                        <td>{{ farmer.full_name }}</td>
+                        <td>{{ farmer.village }}</td>
+                        <td>{{ farmer.district }}</td>
+                        <td>{{ farmer.land_area }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+            {% else %}
+                <p class="empty">No farmer registrations available.</p>
+            {% endif %}
+        </section>
+
+        <section class="section">
+            <h2>Recent Crop Recommendation Requests</h2>
+
+            {% if recent_crop_requests %}
+            <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Farmer</th>
+                        <th>Season</th>
+                        <th>Predicted Crop</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in recent_crop_requests %}
+                    <tr>
+                        <td>{{ item.farmer.full_name }}</td>
+                        <td>{{ item.season }}</td>
+                        <td>
+                            {{ item.recommended_crop|default:"Not available" }}
+                        </td>
+                        <td>
+                            {% if item.recommended_crop %}
+                                Available
+                            {% else %}
+                                Pending
+                            {% endif %}
+                        </td>
+                        <td>{{ item.created_at|date:"d M Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+            {% else %}
+                <p class="empty">No crop requests available.</p>
+            {% endif %}
+        </section>
+
+<!-- AGRICULTURE ANALYTICS SECTION -->
+
+<section class="analytics-section">
+
+    <h2>📊 Agriculture Analytics</h2>
+
+    <p class="analytics-subtitle">
+        Live insights from AgriSmart AI database
+    </p>
+
+    <div class="analytics-grid">
+
+        <div class="chart-card">
+            <h3>Farmers by District</h3>
+            <canvas id="districtChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Recommended Crops</h3>
+            <canvas id="cropChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Monthly Soil Tests</h3>
+            <canvas id="soilChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Weather Records by City</h3>
+            <canvas id="weatherChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+        </div>
+        <footer class="app-footer">
+            <p>© 2026 AgriSmart AI. Smart Agriculture Technology Platform.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ===================================
+     DJANGO DATA TO JSON
+=================================== -->
+
+{{ farmers_by_district|json_script:"district-data" }}
+
+{{ crop_status_data|json_script:"crop-data" }}
+
+{{ soil_monthly_data|json_script:"soil-data" }}
+
+{{ weather_by_city|json_script:"weather-data" }}
+
+
+<!-- CHART.JS LIBRARY -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+
+<!-- ===================================
+     CHART JAVASCRIPT
+=================================== -->
+
+<script>
+
+// Read Django data
+
+const districtData = JSON.parse(
+    document.getElementById("district-data").textContent
+);
+
+const cropData = JSON.parse(
+    document.getElementById("crop-data").textContent
+);
+
+const soilData = JSON.parse(
+    document.getElementById("soil-data").textContent
+);
+
+const weatherData = JSON.parse(
+    document.getElementById("weather-data").textContent
+);
+
+
+// Check Chart.js loaded
+
+if (typeof Chart === "undefined") {
+
+    console.error("Chart.js could not load.");
+
+} else {
+
+    // 1. FARMERS BY DISTRICT
+
+    new Chart(document.getElementById("districtChart"), {
+
+        type: "bar",
+
+        data: {
+
+            labels: districtData.map(
+                item => item.district || "Unknown"
+            ),
+
+            datasets: [{
+
+                label: "Total Farmers",
+
+                data: districtData.map(
+                    item => item.total
+                ),
+
+                backgroundColor: "#26965b",
+
+                borderRadius: 7
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+
+        }
+
+    });
+
+
+    // 2. RECOMMENDED CROPS
+
+    
+// 2. RECOMMENDED CROPS
+
+    const cropCanvas = document.getElementById("cropChart");
+
+    if (cropData.length > 0) {
+
+        new Chart(cropCanvas, {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: cropData.map(
+                    item => item.recommended_crop
+                ),
+
+                datasets: [{
+
+                    label: "Total Recommendations",
+
+                    data: cropData.map(
+                        item => item.total
+                    ),
+
+                    backgroundColor: [
+                        "#26965b",
+                        "#f4b942",
+                        "#4c9bd6",
+                        "#e76f51",
+                        "#8e6cbd",
+                        "#45b8ac",
+                        "#e6a23c"
+                    ],
+
+                    borderWidth: 2,
+
+                    borderColor: "#ffffff"
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: true,
+
+                plugins: {
+
+                    legend: {
+                        position: "bottom"
+                    },
+
+                    title: {
+                        display: true,
+                        text: "Crop Recommendation Distribution"
+                    }
+
+                }
+
+            }
+
+        });
+
+    } else {
+
+        cropCanvas.parentElement.insertAdjacentHTML(
+            "beforeend",
+            "<p style='text-align:center;color:#718078;'>No crop recommendation data available yet.</p>"
+        );
+
+    }
+
+
+    // 3. MONTHLY SOIL TESTS
+
+    const monthNames = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+    ];
+
+    new Chart(document.getElementById("soilChart"), {
+
+        type: "line",
+
+        data: {
+
+            labels: soilData.map(
+                item => monthNames[item["test_date__month"] - 1]
+            ),
+
+            datasets: [{
+
+                label: "Total Soil Tests",
+
+                data: soilData.map(
+                    item => item.total
+                ),
+
+                borderColor: "#168b75",
+
+                backgroundColor: "rgba(22,139,117,0.15)",
+
+                fill: true,
+
+                tension: 0.35
+
+            }]
+
+        },
+
+        options: {
+            responsive: true
+        }
+
+    });
+
+
+    // 4. WEATHER RECORDS BY CITY
+
+    new Chart(document.getElementById("weatherChart"), {
+
+        type: "bar",
+
+        data: {
+
+            labels: weatherData.map(
+                item => item.city
+            ),
+
+            datasets: [{
+
+                label: "Weather Records",
+
+                data: weatherData.map(
+                    item => item.total
+                ),
+
+                backgroundColor: "#4c9bd6",
+
+                borderRadius: 7
+
+            }]
+
+        },
+
+        options: {
+
+            indexAxis: "y",
+
+            responsive: true,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+
+

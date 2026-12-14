@@ -1,0 +1,165 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriSmart AI | Smart Farming</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="/" class="logo">🌱 AgriSmart AI</a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="{% url 'login' %}" class="login-btn">
+                Login
+            </a>
+
+            <a href="{% url 'register' %}" class="register-btn">
+                Register
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tag">SMART AGRICULTURE PLATFORM</span>
+
+            <h1>
+                Grow Smarter.<br>
+                <span>Farm Better.</span>
+            </h1>
+
+            <p>
+                Empowering farmers with intelligent crop
+                recommendations, soil insights and weather
+                guidance for a better agricultural future.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'register' %}" class="primary-btn">
+                    Get Started →
+                </a>
+
+                <a href="#features" class="secondary-btn">
+                    Explore Features
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="image-card">
+                <div class="image-icon">🌾</div>
+                <h3>Smart Farming</h3>
+                <p>Technology for better agriculture</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="section-heading">
+            <span>OUR SERVICES</span>
+            <h2>Smart Solutions for Farmers</h2>
+            <p>Everything you need to make better farming decisions.</p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>Crop Recommendation</h3>
+                <p>
+                    Get crop suggestions based on soil
+                    nutrients and environmental conditions.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🧪</div>
+                <h3>Soil Health Analysis</h3>
+                <p>
+                    Understand soil parameters such as
+                    nitrogen, phosphorus, potassium and pH.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌦️</div>
+                <h3>Weather Advisory</h3>
+                <p>
+                    Access weather information to support
+                    your farming decisions.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Fertilizer Guidance</h3>
+                <p>
+                    Explore fertilizer guidance based on
+                    crop and soil requirements.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div>
+            <span class="tag">ABOUT AGRISMART AI</span>
+            <h2>Technology Meets Agriculture</h2>
+        </div>
+
+        <p>
+            AgriSmart AI aims to support farmers through
+            digital agriculture tools and data-driven
+            insights. Our goal is to make farming information
+            easier to understand and access.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>🌱 AgriSmart AI</h3>
+        <p>Building a smarter and more sustainable farming future.</p>
+        <p class="copyright">© 2026 AgriSmart AI. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSmart AI</title>
+</head>
+<body>
+
+    <h1>Welcome to AgriSmart AI 🌱</h1>
+
+    <p>Your Smart Agriculture Intelligence Platform</p>
+
+    <h3>Grow Smarter with AI Technology</h3>
+
+</body>
+</html>

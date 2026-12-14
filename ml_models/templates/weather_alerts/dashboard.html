@@ -1,0 +1,225 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Risk Alerts | AgriSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f3f7f5;
+            font-family: Arial, sans-serif;
+            color: #263238;
+        }
+
+        header {
+            background: #14532d;
+            color: white;
+            padding: 24px 5%;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .weather-card,
+        .alert-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.05);
+        }
+
+        .weather-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .weather-info div {
+            min-width: 130px;
+        }
+
+        .weather-info strong {
+            display: block;
+            font-size: 23px;
+            color: #166534;
+            margin-top: 8px;
+        }
+
+        .generate-button {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #166534;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .alert-card {
+            border-left: 5px solid #64748b;
+        }
+
+        .severity-high {
+            border-left-color: #dc2626;
+        }
+
+        .severity-warning {
+            border-left-color: #d97706;
+        }
+
+        .severity-info {
+            border-left-color: #0284c7;
+        }
+
+        .severity-label {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .empty {
+            color: #64748b;
+            padding: 15px 0;
+        }
+
+        .notice {
+            background: #fff7e6;
+            color: #805500;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌦️ Weather Risk Alerts</h1>
+    <p>AgriSmart AI weather-based crop risk observations</p>
+</header>
+
+<main class="container page-container">
+
+    <section class="weather-card">
+
+        <h2>Latest Weather Information</h2>
+
+        {% if latest_weather %}
+
+            <h3>{{ latest_weather.city }}</h3>
+
+            <div class="weather-info">
+
+                <div>
+                    Temperature
+                    <strong>{{ latest_weather.temperature }}°C</strong>
+                </div>
+
+                <div>
+                    Humidity
+                    <strong>{{ latest_weather.humidity }}%</strong>
+                </div>
+
+                <div>
+                    Daily Rainfall
+                    <strong>{{ latest_weather.rainfall_today }} mm</strong>
+                </div>
+
+            </div>
+
+            <p>
+                Recorded:
+                {{ latest_weather.created_at|date:"d M Y, h:i A" }}
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="generate-button primary-btn">
+                    Generate Weather Alerts
+                </button>
+            </form>
+
+        {% else %}
+
+            <p class="empty">
+                No weather record found. Please visit the
+                Weather Information page and check your city first.
+            </p>
+
+            <a href="{% url 'weather_dashboard' %}">
+                Open Weather Information
+            </a>
+
+        {% endif %}
+
+    </section>
+
+
+    <section>
+
+        <h2>My Weather Alerts ({{ total_alerts }})</h2>
+
+        {% for alert in alerts %}
+
+            <article class="alert-card severity-{{ alert.severity }}">
+
+                <h3>{{ alert.get_alert_type_display }}</h3>
+
+                <p class="severity-label">
+                    Severity: {{ alert.get_severity_display }}
+                </p>
+
+                <p>{{ alert.message }}</p>
+
+                <small>
+                    {{ alert.created_at|date:"d M Y, h:i A" }}
+                </small>
+
+            </article>
+
+        {% empty %}
+
+            <p class="empty">
+                No weather alerts available.
+                Check your latest weather and generate alerts.
+            </p>
+
+        {% endfor %}
+
+    </section>
+
+
+    <div class="notice">
+        <strong>Important:</strong>
+        These are preliminary weather observations based on
+        configurable rules. Check official weather advisories
+        and field conditions before taking farming decisions.
+    </div>
+
+</main>
+
+<footer class="app-footer">
+    <p>© 2026 AgriSmart AI. Smart Agriculture Technology Platform.</p>
+</footer>
+
+</body>
+</html>

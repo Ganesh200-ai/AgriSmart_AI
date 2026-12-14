@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Farmer Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f3f7f4;
+            color: #183b2a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #174b32;
+        }
+
+        .back {
+            background: #174b32;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .search-box, .table-box {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.05);
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        input, select, button {
+            padding: 13px;
+            border: 1px solid #dce6df;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        button {
+            background: #21834c;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #e8eee9;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf4ed;
+        }
+
+        .view {
+            color: #21834c;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>🌾 Farmer Management</h1>
+            <p>View and manage registered farmers.</p>
+        </div>
+
+        <a class="back" href="{% url 'admin_dashboard' %}">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="search-box">
+        <h3>Search and Filter Farmers</h3>
+
+        <form method="GET">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search name or mobile number"
+                value="{{ search_query }}"
+            >
+
+            <select name="district">
+                <option value="">All Districts</option>
+
+                {% for district in districts %}
+                    <option
+                        value="{{ district }}"
+                        {% if selected_district == district %}selected{% endif %}
+                    >
+                        {{ district }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="table-box">
+        <h2>Registered Farmers ({{ farmers|length }})</h2>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Mobile</th>
+                        <th>Village</th>
+                        <th>District</th>
+                        <th>Land Area</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for farmer in farmers %}
+                    <tr>
+                        <td>{{ farmer.full_name }}</td>
+                        <td>{{ farmer.mobile }}</td>
+                        <td>{{ farmer.village }}</td>
+                        <td>{{ farmer.district }}</td>
+                        <td>{{ farmer.land_area }} acres</td>
+                        <td>
+                            <a
+                                class="view"
+                                href="{% url 'government_farmer_detail' farmer.id %}"
+                            >
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">
+                            No farmers found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

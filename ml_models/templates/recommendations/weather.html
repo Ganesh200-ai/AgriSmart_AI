@@ -1,0 +1,326 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AgriSmart AI | Weather Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f7f2;
+            color: #23412d;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1050px;
+            margin: 40px auto;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #155d35, #43a65c);
+            color: white;
+            padding: 35px;
+            border-radius: 16px;
+        }
+
+        .header h1 {
+            margin-top: 0;
+            color: white;
+        }
+
+        .header p {
+            line-height: 1.6;
+            color: white;
+        }
+
+        .search-card,
+        .weather-card {
+            background: white;
+            padding: 28px;
+            margin-top: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px #00000008;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #d5e3d5;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .search-form input {
+            width: auto;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .weather-item {
+            background: #edf7ee;
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        .weather-item span {
+            font-size: 28px;
+        }
+
+        .weather-item h2 {
+            color: #176b3a;
+            font-size: 27px;
+        }
+
+        .weather-item p {
+            color: #718074;
+        }
+
+        .error {
+            background: #fff0ed;
+            color: #b42318;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .location-details {
+            color: #718074;
+            line-height: 1.8;
+        }
+
+        .note {
+            margin-top: 22px;
+            padding: 15px;
+            background: #fff5d8;
+            color: #765c19;
+            border-radius: 8px;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #176b3a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 650px) {
+            .weather-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container page-container">
+
+    <section class="header page-header">
+
+        <h1>🌤 Weather Information</h1>
+
+        <p>
+            Check current weather conditions and
+            today's forecast for your farming location.
+        </p>
+
+    </section>
+
+
+    <section class="search-card form-card">
+
+        <h2>Search Your Location</h2>
+
+        <p>Enter your village, town or city name.</p>
+
+        <form method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="city"
+                placeholder="Example: Pune, Maharashtra"
+                value="{{ city }}"
+                required
+            >
+
+            <button type="submit">
+                Get Weather
+            </button>
+
+        </form>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+    </section>
+
+
+    {% if weather %}
+
+        <section class="weather-card">
+
+            <h2>Weather Report</h2>
+
+            <h3>
+                📍 {{ weather.city }}
+            </h3>
+
+            <p class="location-details">
+                {{ weather.district }}
+                {{ weather.state }},
+                {{ weather.country }}
+            </p>
+
+            <div class="weather-grid">
+
+                <div class="weather-item">
+
+                    <span>🌡️</span>
+
+                    <p>Current Temperature</p>
+
+                    <h2>
+                        {{ weather.temperature }} °C
+                    </h2>
+
+                </div>
+
+
+                <div class="weather-item">
+
+                    <span>💧</span>
+
+                    <p>Current Relative Humidity</p>
+
+                    <h2>
+                        {{ weather.humidity }} %
+                    </h2>
+
+                </div>
+
+
+                <div class="weather-item">
+
+                    <span>🌧️</span>
+
+                    <p>Forecast Rainfall Today</p>
+
+                    <h2>
+                        {{ weather.rainfall_today }} mm
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <p class="location-details">
+                Weather data time: {{ weather.weather_time }}
+            </p>
+
+            <div class="note">
+                This report uses weather model data.
+                Today's precipitation is a forecast total,
+                not a measurement of seasonal rainfall.
+                It should not be used as a substitute for
+                farm-level weather observations.
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+<section class="weather-history">
+    <h2>Weather Search History</h2>
+    <p>Your recently saved weather records.</p>
+
+    {% if records %}
+        <div class="history-table-wrapper table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>City</th>
+                        <th>Temperature</th>
+                        <th>Humidity</th>
+                        <th>Forecast Rainfall</th>
+                        <th>Saved On</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record.city }}</td>
+                        <td>{{ record.temperature }} °C</td>
+                        <td>{{ record.humidity }} %</td>
+                        <td>{{ record.rainfall_today }} mm</td>
+                        <td>{{ record.created_at|date:"d M Y, h:i A" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No weather history available yet.</p>
+    {% endif %}
+</section>
+
+    <a href="{% url 'farmer_dashboard' %}" class="back-link">
+        ← Back to Farmer Dashboard
+    </a>
+
+</div>
+
+<footer class="app-footer">
+    <p>© 2026 AgriSmart AI. Smart Agriculture Technology Platform.</p>
+</footer>
+
+</body>
+</html>

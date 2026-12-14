@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Farmer Profile | AgriSmart AI</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 16px;
+            background: #f0f7f0;
+            color: #23412d;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        h1 {
+            color: #166534;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: 0;
+            border-radius: 6px;
+            background: #166534;
+            color: white;
+            cursor: pointer;
+        }
+
+        .errorlist {
+            color: #b42318;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Complete your farmer profile</h1>
+        <p>We need your farm details before showing soil and crop services.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {{ form.as_p }}
+            <button type="submit">Save profile</button>
+        </form>
+    </main>
+</body>
+</html>

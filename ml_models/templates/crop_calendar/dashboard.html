@@ -1,0 +1,223 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Calendar | AgriSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #f1f7f1;
+            font-family: Arial, sans-serif;
+            color: #263b2b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: #176b3a;
+            color: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .plan-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .activity {
+            padding: 14px;
+            margin-top: 12px;
+            background: #f5faf5;
+            border-left: 4px solid #269653;
+            border-radius: 7px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #176b3a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 7px;
+            margin-top: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .pending {
+            color: #b7791f;
+        }
+
+        .completed {
+            color: #16803d;
+        }
+
+        .skipped {
+            color: #b42318;
+        }
+
+        select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .back-link {
+            color: #176b3a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container page-container">
+
+    <div class="header">
+        <h1>🌾 Crop Calendar</h1>
+        <p>Plan and track your farming activities.</p>
+
+        <a href="{% url 'create_crop_plan' %}" class="button primary-btn">
+            + Create Crop Plan
+        </a>
+    </div>
+
+    {% for plan in crop_plans %}
+
+        <div class="plan-card">
+
+            <h2>{{ plan.crop_name }}</h2>
+
+            <p>
+                <strong>Season:</strong>
+                {{ plan.get_season_display }}
+            </p>
+
+            <p>
+                <strong>Land Area:</strong>
+                {{ plan.land_area }} acres
+            </p>
+
+            <p>
+                <strong>Sowing Date:</strong>
+                {{ plan.sowing_date|date:"d M Y" }}
+            </p>
+
+            {% if plan.notes %}
+                <p><strong>Notes:</strong> {{ plan.notes }}</p>
+            {% endif %}
+
+            <a
+                href="{% url 'add_crop_activity' plan.id %}"
+                class="button"
+            >
+                + Add Farming Activity
+            </a>
+
+            <h3>Farming Activities</h3>
+
+            {% for activity in plan.activities.all %}
+
+                <div class="activity">
+
+                    <h4>{{ activity.activity_name }}</h4>
+
+                    <p>
+                        <strong>Scheduled Date:</strong>
+                        {{ activity.scheduled_date|date:"d M Y" }}
+                    </p>
+
+                    <p>{{ activity.description }}</p>
+
+                    <p class="status {{ activity.status }}">
+                        Status: {{ activity.get_status_display }}
+                    </p>
+
+                    <form
+                        method="POST"
+                        action="{% url 'update_activity_status' activity.id %}"
+                    >
+                        {% csrf_token %}
+
+                        <select name="status">
+                            <option value="pending"
+                                {% if activity.status == "pending" %}selected{% endif %}>
+                                Pending
+                            </option>
+
+                            <option value="completed"
+                                {% if activity.status == "completed" %}selected{% endif %}>
+                                Completed
+                            </option>
+
+                            <option value="skipped"
+                                {% if activity.status == "skipped" %}selected{% endif %}>
+                                Skipped
+                            </option>
+                        </select>
+
+                        <button type="submit" class="button primary-btn">
+                            Update Status
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% empty %}
+
+                <p>No activities added to this crop plan yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="plan-card">
+            <h3>No Crop Plans Available</h3>
+            <p>Create your first crop plan to start tracking activities.</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'farmer_dashboard' %}" class="back-link">
+        ← Back to Farmer Dashboard
+    </a>
+
+</div>
+
+<footer class="app-footer">
+    <p>© 2026 AgriSmart AI. Smart Agriculture Technology Platform.</p>
+</footer>
+
+</body>
+</html>

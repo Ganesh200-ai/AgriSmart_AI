@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Details | AgriSmart AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f3f7f4;
+            color: #183b2a;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.05);
+        }
+
+        h1, h2 {
+            color: #174b32;
+        }
+
+        .back {
+            display: inline-block;
+            background: #174b32;
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .detail {
+            background: #f0f7f1;
+            padding: 15px;
+            border-radius: 9px;
+        }
+
+        .detail strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #54705d;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e8eee9;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf4ed;
+        }
+
+        .empty {
+            color: #718078;
+            padding: 12px 0;
+        }
+
+        @media(max-width: 700px) {
+            body {
+                padding: 15px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a class="back" href="{% url 'government_farmer_list' %}">
+        ← Back to Farmers
+    </a>
+
+    <div class="panel">
+        <h1>👨‍🌾 {{ farmer.full_name }}</h1>
+        <p>Farmer Profile Information</p>
+
+        <div class="details">
+            <div class="detail">
+                <strong>Mobile Number</strong>
+                {{ farmer.mobile }}
+            </div>
+
+            <div class="detail">
+                <strong>Village</strong>
+                {{ farmer.village }}
+            </div>
+
+            <div class="detail">
+                <strong>District</strong>
+                {{ farmer.district }}
+            </div>
+
+            <div class="detail">
+                <strong>State</strong>
+                {{ farmer.state }}
+            </div>
+
+            <div class="detail">
+                <strong>Land Area</strong>
+                {{ farmer.land_area }} acres
+            </div>
+
+            <div class="detail">
+                <strong>Registration Date</strong>
+                {{ farmer.created_at|date:"d M Y" }}
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>🌱 Soil Test History</h2>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Nitrogen</th>
+                        <th>Phosphorus</th>
+                        <th>Potassium</th>
+                        <th>Soil pH</th>
+                        <th>Organic Carbon</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for soil in soil_history %}
+                    <tr>
+                        <td>{{ soil.test_date|date:"d M Y" }}</td>
+                        <td>{{ soil.nitrogen }}</td>
+                        <td>{{ soil.phosphorus }}</td>
+                        <td>{{ soil.potassium }}</td>
+                        <td>{{ soil.ph_value }}</td>
+                        <td>{{ soil.organic_carbon }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No soil tests available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>🌾 Crop Recommendation History</h2>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Season</th>
+                        <th>Previous Crop</th>
+                        <th>Predicted Crop</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in crop_history %}
+                    <tr>
+                        <td>{{ item.created_at|date:"d M Y" }}</td>
+                        <td>{{ item.get_season_display|default:item.season }}</td>
+                        <td>{{ item.previous_crop|default:"Not provided" }}</td>
+                        <td>{{ item.predicted_crop|default:"Not available" }}</td>
+                        <td>{{ item.get_status_display|default:item.status }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">
+                            No crop recommendation requests found for this farmer.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

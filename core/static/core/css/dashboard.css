@@ -1,0 +1,459 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f4;
+    color: #243b2c;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background: #173d29;
+    color: white;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 21px;
+    margin-bottom: 45px;
+}
+
+.menu-title {
+    color: #a7c7af;
+    font-size: 12px;
+    margin: 0 0 18px 10px;
+}
+
+.sidebar a {
+    display: block;
+    color: #e0eee3;
+    text-decoration: none;
+    padding: 15px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2d7047;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-bottom button {
+    width: 100%;
+    background: #a33b35;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Main content */
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+}
+
+.topbar p {
+    color: #718075;
+    margin-top: 8px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+}
+
+.user-info span {
+    font-size: 25px;
+}
+
+/* Welcome */
+
+.welcome {
+    background: linear-gradient(110deg, #247443, #52a66a);
+    color: white;
+    padding: 35px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    line-height: 1.7;
+}
+
+.welcome-icon {
+    font-size: 65px;
+}
+
+/* Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    min-width: 0;
+}
+
+.stat-card span {
+    font-size: 28px;
+}
+
+.stat-card h3 {
+    font-size: 19px;
+    margin: 15px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card p {
+    color: #758379;
+    font-size: 14px;
+}
+
+/* Content cards */
+
+.content-card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    scroll-margin-top: 20px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.card-heading h2,
+.content-card h2 {
+    font-size: 21px;
+}
+
+.content-card > p {
+    color: #718075;
+    line-height: 1.7;
+}
+
+.status {
+    background: #fff2d8;
+    color: #966400;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Soil grid */
+
+.soil-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.soil-grid div {
+    background: #eff7ef;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.soil-grid strong {
+    font-size: 25px;
+    color: #247443;
+}
+
+.soil-grid p {
+    margin: 8px 0;
+    font-weight: bold;
+}
+
+.soil-grid span {
+    font-size: 12px;
+    color: #718075;
+}
+
+.action-btn {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #247443;
+    color: white;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.profile-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.profile-details p {
+    padding: 15px;
+    background: #f4f8f4;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    color: #718075;
+    padding: 25px 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .soil-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats,
+    .soil-grid,
+    .profile-details {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .welcome h2 {
+        font-size: 22px;
+    }
+}
+
+/* Main Farmer Dashboard Background */
+
+body {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(0, 70, 35, 0.30),
+            rgba(0, 100, 70, 0.15)
+        ),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.dashboard-container {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+}
+
+/* Dashboard Main Content */
+
+.dashboard-container {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+    padding: 25px;
+}
+
+
+/* =================================
+   FARMER QUICK ACTIONS
+================================= */
+
+.quick-actions {
+    margin-top: 35px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    color: #174b32;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #718078;
+    font-size: 14px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.feature-card {
+    display: block;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-decoration: none;
+    color: #183b2a;
+    border: 1px solid #e6eee8;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.soil-icon {
+    background: #e2f4e7;
+}
+
+.crop-icon {
+    background: #fff2d8;
+}
+
+.weather-icon {
+    background: #e1f2fc;
+}
+
+.history-icon {
+    background: #eee8fc;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.feature-card span {
+    color: #168b4b;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+

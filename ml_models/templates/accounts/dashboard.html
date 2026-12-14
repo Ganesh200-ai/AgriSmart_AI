@@ -1,0 +1,316 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer Dashboard | AgriSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/dashboard.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>🌱 AgriSmart AI</h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="{% url 'farmer_dashboard' %}" class="active">
+            🏠 Dashboard
+        </a>
+
+        <a href="{% url 'soil_dashboard' %}">
+            🧪 Soil Health Management
+        </a>
+        
+        <a href="{% url 'weather_dashboard' %}">
+            🌤 Weather Intelligence
+        </a>
+
+        <a href="{% url 'recommendation_history' %}">
+            🌾 Crop Recommendation History
+        </a>
+
+        <a href="{% url 'crop_calendar_dashboard' %}">
+            📅 Crop Calendar
+        </a>
+
+        <a href="{% url 'yield_prediction_dashboard' %}">
+            📊 AI Yield Prediction
+        </a>
+
+        <a href="#soil">🧪 Soil Health</a>
+        <a href="#crops">🌾 Crop Recommendation</a>
+        <a href="#weather">🌦️ Weather Advisory</a>
+        <a href="#profile">👤 My Profile</a>
+
+        <div class="sidebar-bottom">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">🚪 Logout</button>
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-container">
+
+        <header class="topbar page-header">
+            <div>
+                <h1>Welcome to AgriSmart AI 🌾</h1>
+                <p>
+                    Your smart agriculture platform. Manage your farm using
+                    AI-powered crop insights and weather information.
+                </p>
+            </div>
+
+            <div class="user-info">
+                <span>👨‍🌾</span>
+                <strong>{{ profile.full_name }}</strong>
+            </div>
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome">
+            <div>
+                <h2>Welcome, {{ profile.full_name }}! 👋</h2>
+                <p>
+                    Your smart agriculture journey starts here.
+                    Explore your farming information below.
+                </p>
+            </div>
+
+            <div class="welcome-icon">🌾</div>
+        </section>
+
+
+<!-- QUICK ACTIONS SECTION -->
+
+<section class="quick-actions">
+
+    <div class="section-heading">
+        <h2>Explore Farmer Services</h2>
+        <p>Access your agriculture tools and services.</p>
+    </div>
+
+    <div class="feature-grid dashboard-grid">
+
+        <!-- SOIL MANAGEMENT -->
+        <a href="/soil/" class="feature-card">
+            <div class="feature-icon soil-icon">🌱</div>
+            <h3>Soil Health Management</h3>
+            <p>Add soil test details and view your soil information.</p>
+            <span>Explore Service →</span>
+        </a>
+
+        <!-- CROP RECOMMENDATION -->
+        <a href="/recommendations/" class="feature-card">
+            <div class="feature-icon crop-icon">🌾</div>
+            <h3>Crop Recommendation</h3>
+            <p>Submit farm details and get an educational crop suggestion.</p>
+            <span>Explore Service →</span>
+        </a>
+
+        <!-- WEATHER -->
+        <a href="/recommendations/weather/" class="feature-card">
+            <div class="feature-icon weather-icon">🌤️</div>
+            <h3>Weather Information</h3>
+            <p>Check temperature, humidity and rainfall information.</p>
+            <span>Check Weather →</span>
+        </a>
+
+        <a href="{% url 'weather_alert_dashboard' %}" class="feature-card">
+            <div class="feature-icon">⚠️</div>
+            <h3>Weather Risk Alerts</h3>
+            <p>
+                Monitor rainfall, temperature and weather-related
+                crop risk observations.
+            </p>
+            <span>View Weather Alerts →</span>
+        </a>
+
+        <a href="{% url 'fertilizer_dashboard' %}" class="feature-card">
+            <div class="feature-icon">🌿</div>
+            <h3>Fertilizer Guidance</h3>
+            <p>Review fertilizer guidance for your crop and farm.</p>
+            <span>View Fertilizer Guidance →</span>
+        </a>
+
+        <a href="{% url 'crop_calendar_dashboard' %}" class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Crop Calendar</h3>
+            <p>Plan crop activities and track your farming schedule.</p>
+            <span>Open Crop Calendar →</span>
+        </a>
+
+        <a href="{% url 'yield_prediction_dashboard' %}" class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>AI Yield Prediction</h3>
+            <p>Explore estimated crop production using soil and weather information.</p>
+            <span>View Yield Prediction →</span>
+        </a>
+
+        <!-- RECOMMENDATION HISTORY -->
+        <a href="/recommendations/history/" class="feature-card">
+            <div class="feature-icon history-icon">📋</div>
+            <h3>Recommendation History</h3>
+            <p>View your previously saved crop recommendations.</p>
+            <span>View History →</span>
+        </a>
+
+        <a href="{% url 'disease_detection_dashboard' %}" class="feature-card">
+            <div class="feature-icon">🍃</div>
+            <h3>AI Disease Detection</h3>
+            <p>Upload crop leaf images for disease analysis.</p>
+            <span>Open Disease Detection →</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+        <!-- Statistics -->
+        <section class="stats dashboard-grid">
+
+            <div class="stat-card">
+                <span>🌱</span>
+                <h3>{{ profile.land_area }} Acres</h3>
+                <p>Land Area</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📍</span>
+                <h3>{{ profile.village }}</h3>
+                <p>Village</p>
+            </div>
+
+            <div class="stat-card">
+                <span>🏙️</span>
+                <h3>{{ profile.district }}</h3>
+                <p>District</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📱</span>
+                <h3>{{ profile.mobile }}</h3>
+                <p>Mobile Number</p>
+            </div>
+
+        </section>
+
+        <!-- Soil Health -->
+        <section class="content-card" id="soil">
+
+            <div class="card-heading">
+                <h2>🧪 Soil Health Analysis</h2>
+                <span class="status">Coming Soon</span>
+            </div>
+
+            <p>
+                Soil health information will help you understand
+                your farm's nutrient requirements.
+            </p>
+
+            <div class="soil-grid">
+                <div>
+                    <strong>N</strong>
+                    <p>Nitrogen</p>
+                    <span>Not available</span>
+                </div>
+
+                <div>
+                    <strong>P</strong>
+                    <p>Phosphorus</p>
+                    <span>Not available</span>
+                </div>
+
+                <div>
+                    <strong>K</strong>
+                    <p>Potassium</p>
+                    <span>Not available</span>
+                </div>
+
+                <div>
+                    <strong>pH</strong>
+                    <p>Soil pH</p>
+                    <span>Not available</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Crop Recommendation -->
+        <section class="content-card" id="crops">
+
+            <div class="card-heading">
+                <h2>🌾 Crop Recommendation</h2>
+                <span class="status">Coming Soon</span>
+            </div>
+
+            <p>
+                Get suitable crop suggestions based on soil
+                conditions and farming information.
+            </p>
+
+            <button class="action-btn" disabled>
+                Crop Recommendation
+            </button>
+
+        </section>
+
+        <!-- Weather -->
+        <section class="content-card" id="weather">
+
+            <div class="card-heading">
+                <h2>🌦️ Weather Advisory</h2>
+                <span class="status">Coming Soon</span>
+            </div>
+
+            <p>
+                Weather updates and farming alerts will be
+                available in this section.
+            </p>
+
+        </section>
+
+        <!-- Profile -->
+        <section class="content-card" id="profile">
+
+            <h2>👤 Farmer Profile</h2>
+
+            <div class="profile-details">
+                <p><strong>Name:</strong> {{ profile.full_name }}</p>
+                <p><strong>Username:</strong> {{ request.user.username }}</p>
+                <p><strong>Mobile:</strong> {{ profile.mobile }}</p>
+                <p><strong>Village:</strong> {{ profile.village }}</p>
+                <p><strong>District:</strong> {{ profile.district }}</p>
+                <p><strong>State:</strong> {{ profile.state }}</p>
+                <p><strong>Land Area:</strong> {{ profile.land_area }} Acres</p>
+            </div>
+
+        </section>
+
+        <footer class="app-footer">
+            © 2026 AgriSmart AI | Smart Farming Platform
+        </footer>
+
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fertilizer Guidance | AgriSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/agrismart-ui.css' %}">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f1f7f1;
+            color: #263b2b;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .header {
+            background: #176b3a;
+            color: white;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-top: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #bbb;
+            border-radius: 7px;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0e512a;
+        }
+
+        .record {
+            background: #f5faf5;
+            border-left: 4px solid #269653;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .warning {
+            background: #fff7df;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            color: #176b3a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container page-container">
+
+    <div class="header">
+        <h1>🌱 Fertilizer Guidance</h1>
+        <p>Understand the nutrient values in your soil test report.</p>
+    </div>
+
+    <div class="card form-card">
+
+        <h2>Select Your Soil Test</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="primary-btn">
+                Generate Fertilizer Guidance
+            </button>
+        </form>
+
+        {% if form.errors %}
+            <p>Please correct the form errors above.</p>
+        {% endif %}
+
+    </div>
+
+    <div class="card">
+
+        <h2>Important Information</h2>
+
+        <div class="warning">
+            This module displays recorded soil nutrient values and
+            general educational information. It does not calculate
+            fertilizer doses. Follow your crop-specific Soil Health
+            Card recommendations and consult an agriculture expert
+            before applying fertilizer.
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Your Fertilizer Guidance History</h2>
+
+        {% for record in guidance_records %}
+
+            <div class="record">
+
+                <h3>Guidance Record #{{ record.id }}</h3>
+
+                <p>
+                    <strong>Soil Test Date:</strong>
+                    {{ record.soil_test.test_date }}
+                </p>
+
+                <p>
+                    <strong>Saved On:</strong>
+                    {{ record.created_at|date:"d M Y, h:i A" }}
+                </p>
+
+                <p>
+                    <strong>Soil NPK Values:</strong>
+                    N: {{ record.soil_test.nitrogen }},
+                    P: {{ record.soil_test.phosphorus }},
+                    K: {{ record.soil_test.potassium }}
+                </p>
+
+                <p>
+                    {{ record.guidance_text|linebreaksbr }}
+                </p>
+
+            </div>
+
+        {% empty %}
+
+            <p>You have not generated any fertilizer guidance yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <a class="back-link" href="{% url 'farmer_dashboard' %}">
+        ← Back to Farmer Dashboard
+    </a>
+
+</div>
+
+<footer class="app-footer">
+    <p>© 2026 AgriSmart AI. Smart Agriculture Technology Platform.</p>
+</footer>
+
+</body>
+</html>
