@@ -132,6 +132,25 @@ Open the following address in your browser:
 
 http://127.0.0.1:8000/
 
+## Railway Deployment
+
+The repository includes `railway.json` and `Procfile` for Railway deployment.
+
+1. Create a Railway project and deploy this GitHub repository.
+2. Add a Railway MySQL database and link it to the web service.
+3. Set these web-service variables:
+
+```text
+DJANGO_SECRET_KEY=<a-long-random-secret>
+DJANGO_DEBUG=False
+DJANGO_ALLOWED_HOSTS=<your-railway-domain>
+CSRF_TRUSTED_ORIGINS=https://<your-railway-domain>
+```
+
+Railway's `MYSQLDATABASE`, `MYSQLUSER`, `MYSQLPASSWORD`, `MYSQLHOST`, and `MYSQLPORT` variables are also detected automatically.
+
+The deployment command applies migrations and collects static files, then starts Gunicorn. Railway uses `/health/` for the health check.
+
 
 
 ## Model Limitations
