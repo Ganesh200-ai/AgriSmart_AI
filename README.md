@@ -7,6 +7,12 @@ The platform helps farmers access agriculture-related information through featur
 
 It also provides a government dashboard for monitoring farmer activities, disease detection submissions, weather alerts, and agriculture-related statistics.
 
+## Live Demo
+
+The production app is hosted on Railway: [AgriSmart AI](https://agrismartai-production.up.railway.app/).
+
+The `/health/` endpoint is used by Railway to check app health.
+
 ## Project Objective
 
 The main objective of AgriSmart AI is to develop a centralized platform that combines web development, database management, and machine learning to support agriculture-related decision-making.
@@ -90,7 +96,9 @@ The main objective of AgriSmart AI is to develop a centralized platform that com
 
 ### 1. Clone the Repository
 
-git clone YOUR_GITHUB_REPOSITORY_URL
+```bash
+git clone https://github.com/Ganesh200-ai/AgriSmart_AI.git
+```
 
 ### 2. Open the Project Folder
 
@@ -110,11 +118,26 @@ pip install -r requirements.txt
 
 ### 6. Configure MySQL
 
-Create a MySQL database named:
+Create a local MySQL database named `agrismart_db`, then create a `.env` file in the project root for local settings:
 
-agrismart_db
+```dotenv
+DJANGO_SECRET_KEY=<your-local-secret-key>
+DJANGO_DEBUG=True
+DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
+DB_NAME=agrismart_db
+DB_USER=root
+DB_PASSWORD=<your-mysql-password>
+DB_HOST=localhost
+DB_PORT=3306
+```
 
-Configure the database credentials in your Django environment settings.
+Generate a secret key with:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+`.env` is excluded from Git. Keep credentials and production secrets out of the repository.
 
 ### 7. Apply Migrations
 
@@ -134,22 +157,22 @@ http://127.0.0.1:8000/
 
 ## Railway Deployment
 
-The repository includes `railway.json` and `Procfile` for Railway deployment.
+The production app is available at [https://agrismartai-production.up.railway.app/](https://agrismartai-production.up.railway.app/). The repository includes `railway.json` and `Procfile` for Railway deployment.
 
 1. Create a Railway project and deploy this GitHub repository.
 2. Add a Railway MySQL database and link it to the web service.
-3. Set these web-service variables:
+3. Set these variables in the Railway web service:
 
 ```text
 DJANGO_SECRET_KEY=<a-long-random-secret>
 DJANGO_DEBUG=False
-DJANGO_ALLOWED_HOSTS=<your-railway-domain>
-CSRF_TRUSTED_ORIGINS=https://<your-railway-domain>
+DJANGO_ALLOWED_HOSTS=agrismartai-production.up.railway.app
+CSRF_TRUSTED_ORIGINS=https://agrismartai-production.up.railway.app
 ```
 
-Railway's `MYSQLDATABASE`, `MYSQLUSER`, `MYSQLPASSWORD`, `MYSQLHOST`, and `MYSQLPORT` variables are also detected automatically.
+If you use a custom Railway domain, set the host and trusted origin to that domain instead. Railway's `MYSQLDATABASE`, `MYSQLUSER`, `MYSQLPASSWORD`, `MYSQLHOST`, and `MYSQLPORT` variables are detected automatically when the MySQL service is linked.
 
-The deployment command applies migrations and collects static files, then starts Gunicorn. Railway uses `/health/` for the health check.
+The deployment command applies database migrations and collects static files before starting Gunicorn. Railway uses `/health/` for its health check. Set production secrets through Railway's service variables; never commit them to GitHub.
 
 
 
