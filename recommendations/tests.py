@@ -29,6 +29,11 @@ class CropRecommendationViewTests(SimpleTestCase):
 
         self.assertEqual(response.status_code, 200)
 
+    def test_recommendation_home_renders(self):
+        response = views.recommendation_home(self.factory.get('/recommendations/'))
+
+        self.assertEqual(response.status_code, 200)
+
     def test_get_renders_page_with_soil_test_state(self):
         soil_queryset = Mock()
         soil_queryset.exists.return_value = False
@@ -54,7 +59,7 @@ class CropRecommendationViewTests(SimpleTestCase):
             response = views.crop_recommendation(request)
 
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b'Smart Crop Recommendation', response.content)
+        self.assertIn(b'AI Crop Recommendation', response.content)
         self.assertIn(b'You have not added a soil report yet.', response.content)
 
     def test_post_generates_and_saves_recommendation(self):

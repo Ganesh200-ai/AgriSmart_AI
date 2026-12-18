@@ -15,7 +15,7 @@ from recommendations.models import CropRecommendationRequest
 def recommendation_home(request):
     return render(
         request,
-        'recommendations/home.html'
+        'recommendation/home.html'
     )
 
 
